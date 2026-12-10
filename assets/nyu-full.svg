@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 70">
+  <title>Nyu: Gestión y control para hostelería y obradores</title>
+  <style>.m{fill:#1F1F1F}.d{fill:#5B6670}@media (prefers-color-scheme:dark){.m{fill:#E3E3E3}.d{fill:#A7B1B8}}</style>
+  <!-- «Nyu» en Figtree semibold (600) convertida a trazos: no depende de fuentes instaladas -->
+  <path class="m" d="M5 30V6H9.13L21.87 23.34V6H25.84V30H21.87L8.98 12.43V30ZM33.52 37.27Q32.69 37.27 31.69 36.95Q30.68 36.64 29.78 36.18L31.2 33.05Q31.87 33.37 32.4 33.55Q32.94 33.73 33.3 33.73Q34.1 33.73 34.67 33.3Q35.25 32.87 35.6 32.04L36.5 29.85L28.91 12.86H33.07L38.3 25.48L43.4 12.86H47.58L39.62 31.83Q38.93 33.48 38.18 34.7Q37.43 35.93 36.34 36.6Q35.25 37.27 33.52 37.27ZM56.03 30.41Q54.01 30.41 52.55 29.59Q51.1 28.77 50.31 27.03Q49.52 25.28 49.52 22.53V12.86H53.35V21.63Q53.35 23.67 53.83 24.79Q54.3 25.91 55.15 26.36Q56 26.81 57.08 26.83Q59.03 26.84 60.09 25.53Q61.15 24.23 61.15 21.8V12.86H64.98V30H61.38L61.22 27.58Q60.38 28.93 59.06 29.67Q57.74 30.41 56.03 30.41Z"/>
+  <!-- Descriptor en castellano (Store, documentación, impresión; spec 003), en dos líneas -->
+  <text class="d" font-family="Segoe UI, system-ui, sans-serif" font-size="11" letter-spacing="0.4">
+    <tspan x="5" y="50">Gestión y control</tspan>
+    <tspan x="5" y="64">para hostelería y obradores</tspan>
+  </text>
+</svg>
