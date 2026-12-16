@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<title>NyuERP™ | Supplier invoice review on Windows</title>
+<rect width="1200" height="320" fill="#f3f0e9"/>
+<g transform="translate(40 14) scale(2.6)" fill="#1e302d"><path class="m" d="M5 30V6H9.13L21.87 23.34V6H25.84V30H21.87L8.98 12.43V30ZM33.52 37.27Q32.69 37.27 31.69 36.95Q30.68 36.64 29.78 36.18L31.2 33.05Q31.87 33.37 32.4 33.55Q32.94 33.73 33.3 33.73Q34.1 33.73 34.67 33.3Q35.25 32.87 35.6 32.04L36.5 29.85L28.91 12.86H33.07L38.3 25.48L43.4 12.86H47.58L39.62 31.83Q38.93 33.48 38.18 34.7Q37.43 35.93 36.34 36.6Q35.25 37.27 33.52 37.27ZM56.03 30.41Q54.01 30.41 52.55 29.59Q51.1 28.77 50.31 27.03Q49.52 25.28 49.52 22.53V12.86H53.35V21.63Q53.35 23.67 53.83 24.79Q54.3 25.91 55.15 26.36Q56 26.81 57.08 26.83Q59.03 26.84 60.09 25.53Q61.15 24.23 61.15 21.8V12.86H64.98V30H61.38L61.22 27.58Q60.38 28.93 59.06 29.67Q57.74 30.41 56.03 30.41Z"/></g>
+<g font-family="Arial,sans-serif" fill="#1e302d">
+<text x="213" y="92" font-size="67" letter-spacing="-3">ERP<tspan dy="-32" font-size="26">™</tspan></text>
+<text x="50" y="192" font-family="Georgia,serif" font-size="54" letter-spacing="-1.5">Every invoice, checked.</text>
+<text x="52" y="259" font-size="25">Local document processing for restaurants</text>
+<circle cx="976" cy="160" r="217" fill="#d3e6dc"/>
+<g transform="rotate(-9 923 152)">
+<path d="M807 -20H1039V291L1024 281L1008 291L992 281L976 291L960 281L944 291L928 281L912 291L896 281L880 291L864 281L848 291L832 281L816 291L807 283Z" fill="#fffdf7"/>
+<text x="833" y="53" font-size="21" letter-spacing="3" font-weight="bold">INVOICE</text>
+<path d="M834 81H1010M834 110H930M969 110H1010M834 136H945M969 136H1010M834 162H906M969 162H1010" fill="none" stroke="#bccbc6" stroke-width="6"/>
+<path d="M834 185H1010" stroke="#738e85" stroke-dasharray="6 6"/>
+<text x="833" y="232" font-family="Consolas,monospace" font-size="26">€ 308.44</text>
+</g>
+<circle cx="1040" cy="205" r="61" fill="#116357"/>
+<path d="M1013 206L1031 224L1069 185" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g></svg>

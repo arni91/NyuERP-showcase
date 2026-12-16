@@ -1,60 +1,63 @@
-<p align="center">
-  <img src="assets/nyu-full.svg" alt="Nyu" width="240">
-</p>
+<img src="assets/invoices.svg" width="100%" alt="NyuERP™ · Local invoice processing for restaurants">
 
-# NyuERP™
+<h1>Check a supplier invoice before it reaches the books</h1>
 
-A modular back office for small restaurants, bars and food workshops: each business turns on the modules it needs.
-The first module, **Invoices**, reads supplier receipts and invoices with OCR and an AI model that run on the office PC itself, so no document leaves the business.
+<p>NyuERP reads receipts and invoices on the restaurant’s Windows PC. Staff compare the proposed figures with the original and decide what to file. The documents stay on site.</p>
 
-This repository is the public showcase. The code is private.
+<p><strong>Invoices module</strong> · Microsoft Store, private group · Version 0.3.10</p>
 
-## Screens
+<h2>Screens</h2>
 
-The interface is in Spanish and Catalan. Every company, business, supplier and amount below is invented.
+<p>Try the review below. The supplier charged <strong>€280.40</strong> before VAT. At 10% VAT, does the total on the invoice match the figure on the right?</p>
 
-![Receipts waiting for review, grouped by business](assets/review-queue.png)
-*Receipts and invoices dropped into each business's folder are read on their own and wait here for review.*
+<a href="assets/review.png"><img src="assets/review.png" width="100%" alt="Sample invoice on the left and supplier, date, tax base, VAT and total proposed on the right"></a>
 
-![A supplier invoice next to the data read from it](assets/review.png)
-*Review: the document on the left, the fields already filled in on the right. Nothing is archived until a person confirms it.*
+<details>
+<summary><strong>Check the figures</strong></summary>
+<p>Yes. The VAT is €28.04, bringing the total to <strong>€308.44</strong>. The invoice and the proposed fields both show <code>308,44</code> in Spanish notation. The reviewer can still change the business or category before selecting <em>Confirmar y archivar</em>.</p>
+</details>
 
-![Spending per business compared with previous periods](assets/spending.png)
-*Spending summary: each business against the previous month and the same months of last year.*
+<p><sub>All examples use fictional data. Screens captured in v0.3.4. The interface is available in Spanish and Catalan. Select any screenshot to view it at full size.</sub></p>
 
-![Archive of reviewed documents with filters](assets/archive.png)
-*Archive: everything reviewed, filtered by year, month, business, supplier and category, with the original document one click away.*
+<h2>From the inbox to the accountant</h2>
 
-Screens from version 0.3.4.
+<details>
+<summary><strong>01 &nbsp; Find the next document to review</strong></summary>
+<p>Each business has its own drop folder. Save a PDF or a photo there and the receipt appears in the review queue, grouped by business. NyuERP flags likely duplicates, documents addressed to another company and scans that may contain several receipts.</p>
+<a href="assets/review-queue.png"><img src="assets/review-queue.png" width="100%" alt="Review queue grouped by business"></a>
+</details>
 
-## What the Invoices module does
+<details>
+<summary><strong>02 &nbsp; Retrieve the original when a supplier calls</strong></summary>
+<p>After approval, the archive stores each document by business, year, month and type. Filter by supplier or category to find the original. The accountant’s Excel workbooks update as documents are filed.</p>
+<a href="assets/archive.png"><img src="assets/archive.png" width="100%" alt="Archive of confirmed documents with date and supplier filters"></a>
+</details>
 
-- Watches a drop folder per business and reads PDFs, photos (JPG, PNG, HEIC) and Spanish e-invoices in XML. When a receipt carries the fiscal QR code (VeriFactu, TicketBAI), its tax ID, number, date and total come from the code.
-- Proposes supplier, type, number, date, tax base, VAT, total, business and category. The AI never corrects anything: it warns, and a person confirms.
-- Warns about likely duplicates (same tax ID and number, or same supplier, day and total), invoices addressed to another company, and scanned PDFs that may hold several receipts.
-- Files each confirmed document by business, year, month and type, and keeps Excel workbooks for the accountant up to date.
-- Splits one expense across several businesses, reports VAT paid per quarter, and backs up all its data every day to a folder the customer picks.
+<details>
+<summary><strong>03 &nbsp; Compare spending across locations</strong></summary>
+<p>Split a shared expense between businesses. Compare each location with the previous month or the same period last year, and check VAT paid by quarter.</p>
+<a href="assets/spending.png"><img src="assets/spending.png" width="100%" alt="Spending by business compared with previous periods"></a>
+</details>
 
-## How it is built
+<h2>What happens on the office PC?</h2>
 
-A desktop app for Windows, installed from the Microsoft Store. A local web server and the AI engine run on the PC; the window is the web interface.
+<table>
+<tr><th>Input</th><th>How NyuERP handles it</th></tr>
+<tr><td>PDF, JPG, PNG or HEIC</td><td>Local OCR reads the document. A local language model proposes fields for review.</td></tr>
+<tr><td>VeriFactu or TicketBAI QR code</td><td>The tax ID, document number, date and total come from the fiscal QR code.</td></tr>
+<tr><td>Spanish XML e-invoice</td><td>The app accepts the electronic invoice directly.</td></tr>
+</table>
 
-| Part | Technology |
-|---|---|
-| Backend | Python 3.12, FastAPI, SQLite |
-| Reading documents | RapidOCR, and llama.cpp running Qwen3-4B-Instruct (text only, bundled with the app, works on an office PC without a graphics card) |
-| Interface | React and TypeScript, Vite, Tailwind |
-| Desktop window and packaging | pywebview, PyInstaller and MSIX |
+<p>The app runs without a dedicated graphics card. It makes a daily backup to a folder chosen by the business.</p>
 
-Each module plugs into a common core (company, businesses, suppliers, categories, alerts, backups) without changing it. Every change starts from a written spec, and tests, lint and type checks run before each commit and in CI. It is built with AI coding agents, with every change reviewed by me.
+<details>
+<summary><strong>Technical details</strong></summary>
+<p>A Python 3.12 and FastAPI service runs locally with SQLite. RapidOCR reads the page and llama.cpp runs the bundled Qwen3-4B-Instruct text model. The React and TypeScript interface runs inside pywebview. PyInstaller and MSIX package the Windows app.</p>
+</details>
 
-## Status and roadmap
+<h2>What’s next</h2>
 
-- **Done:** the Invoices module, published on the Microsoft Store for a private group of users (version 0.3.10).
-- **Next:** invoices fetched from a mailbox, a server mode on a PC or mini PC at the business with users and roles and a mobile web, and new modules: staff schedules, profit and loss, alerts and maintenance.
+<p>Planned work includes importing invoices from a mailbox and sharing access through an on-site server with user roles and a mobile web interface. Further modules cover staff scheduling, profit and loss, alerts and maintenance.</p>
 
-No dates are promised.
-
-## License
-
-All rights reserved. The code is not public, and the screenshots and logo may not be reused.
+<hr>
+<p><sub>Public product showcase · Source code is private. All rights reserved. The screenshots and logo may not be reused.</sub></p>
